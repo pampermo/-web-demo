@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态视觉体验 | 现代动画网站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#F43F5E',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            .animate-pulse-slow {
+                animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="font-inter bg-light text-dark overflow-x-hidden">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white text-shadow">
+                <span class="text-accent">Animate</span>Web
+            </a>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-white hover:text-accent transition-colors">首页</a>
+                <a href="#features" class="text-white hover:text-accent transition-colors">特性</a>
+                <a href="#gallery" class="text-white hover:text-accent transition-colors">画廊</a>
+                <a href="#contact" class="text-white hover:text-accent transition-colors">联系我们</a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-white shadow-lg absolute w-full left-0 top-full transform -translate-y-full opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-dark hover:text-accent transition-colors py-2">首页</a>
+                <a href="#features" class="text-dark hover:text-accent transition-colors py-2">特性</a>
+                <a href="#gallery" class="text-dark hover:text-accent transition-colors py-2">画廊</a>
+                <a href="#contact" class="text-dark hover:text-accent transition-colors py-2">联系我们</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- 背景动画 -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/30 rounded-full filter blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-1/3 right-1/4 w-80 h-80 bg-secondary/30 rounded-full filter blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 right-1/3 w-48 h-48 bg-accent/20 rounded-full filter blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-bold text-white mb-6 leading-tight opacity-0 translate-y-8 transition-all duration-1000" id="heroTitle">
+                动态视觉<br>体验设计
+            </h1>
+            <p class="text-[clamp(1rem,3vw,1.25rem)] text-white/90 max-w-2xl mx-auto mb-10 opacity-0 translate-y-8 transition-all duration-1000 delay-300" id="heroDesc">
+                探索现代网页动画的无限可能，让每一次交互都充满惊喜与愉悦
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 opacity-0 translate-y-8 transition-all duration-1000 delay-500" id="heroCTA">
+                <a href="#features" class="bg-accent hover:bg-accent/90 text-white font-medium px-8 py-3 rounded-full transition-all transform hover:scale-105 hover:shadow-lg">
+                    了解更多
+                </a>
+                <a href="#gallery" class="bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white border border-white/30 font-medium px-8 py-3 rounded-full transition-all">
+                    查看作品
+                </a>
+            </div>
+        </div>
+        
+        <!-- 滚动指示器 -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fa fa-angle-down text-3xl"></i>
+        </div>
+    </section>
+
+    <!-- 特性区域 -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,5vw,3rem)] font-bold mb-4 reveal-element">动画特性</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto reveal-element">探索我们精心设计的动画效果，为用户带来流畅自然的交互体验</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 特性卡片 1 -->
+                <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 reveal-element">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 text-primary text-2xl">
+                        <i class="fa fa-magic"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">过渡动画</h3>
+                    <p class="text-gray-600">元素状态变化时的平滑过渡效果，让界面转换更加自然流畅，提升用户体验。</p>
+                </div>
+                
+                <!-- 特性卡片 2 -->
+                <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 reveal-element" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-6 text-secondary text-2xl">
+                        <i class="fa fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">交互动效</h3>
+                    <p class="text-gray-600">响应用户操作的即时反馈动画，提供清晰的交互指引，增强用户参与感。</p>
+                </div>
+                
+                <!-- 特性卡片 3 -->
+                <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 reveal-element" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mb-6 text-accent text-2xl">
+                        <i class="fa fa-eye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">滚动动画</h3>
+                    <p class="text-gray-600">随滚动触发的渐进式动画效果，引导用户注意力，讲述完整的视觉故事。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 动画演示区域 -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,5vw,3rem)] font-bold mb-4 reveal-element">动画演示</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto reveal-element">探索各种动画效果的实际应用，感受动态设计的魅力</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="w-full md:w-1/2 reveal-element">
+                    <div class="relative h-96 bg-white rounded-xl shadow-xl overflow-hidden">
+                        <!-- 浮动元素动画演示 -->
+                        <div class="absolute top-1/4 left-1/4 w-16 h-16 bg-primary rounded-full animate-float"></div>
+                        <div class="absolute top-1/2 right-1/3 w-20 h-20 bg-secondary rounded-full animate-float" style="animation-delay: 1s;"></div>
+                        <div class="absolute bottom-1/4 left-1/3 w-12 h-12 bg-accent rounded-full animate-float" style="animation-delay: 2s;"></div>
+                        <div class="absolute top-3/4 right-1/4 w-18 h-18 bg-green-500 rounded-full animate-float" style="animation-delay: 1.5s;"></div>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-1/2 reveal-element">
+                    <h3 class="text-2xl font-bold mb-4">浮动动画效果</h3>
+                    <p class="text-gray-600 mb-6">这种自然的上下浮动动画常用于吸引用户注意力到重要元素，如CTA按钮、特色产品或关键信息。通过不同的延迟时间创造出有机的、不单调的视觉节奏。</p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm">@keyframes</span>
+                        <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm">transform</span>
+                        <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm">animation-delay</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 画廊区域 -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,5vw,3rem)] font-bold mb-4 reveal-element">动画画廊</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto reveal-element">浏览我们精选的动画设计作品，获取灵感</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 画廊项目 1 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg reveal-element">
+                    <img src="https://picsum.photos/600/400?random=1" alt="抽象动画设计作品" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-6 text-white">
+                            <h3 class="text-xl font-bold mb-2">渐变流动</h3>
+                            <p class="text-white/80">色彩渐变的流畅动画效果</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 画廊项目 2 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg reveal-element" style="transition-delay: 100ms;">
+                    <img src="https://picsum.photos/600/400?random=2" alt="交互界面动画设计" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-6 text-white">
+                            <h3 class="text-xl font-bold mb-2">界面过渡</h3>
+                            <p class="text-white/80">流畅的界面元素转换效果</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 画廊项目 3 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg reveal-element" style="transition-delay: 200ms;">
+                    <img src="https://picsum.photos/600/400?random=3" alt="3D动画效果展示" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-6 text-white">
+                            <h3 class="text-xl font-bold mb-2">3D变换</h3>
+                            <p class="text-white/80">立体空间的动画转换</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 画廊项目 4 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg reveal-element" style="transition-delay: 300ms;">
+                    <img src="https://picsum.photos/600/400?random=4" alt="微交互动画设计" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-6 text-white">
+                            <h3 class="text-xl font-bold mb-2">微交互</h3>
+                            <p class="text-white/80">细节处的交互反馈</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 画廊项目 5 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg reveal-element" style="transition-delay: 400ms;">
+                    <img src="https://picsum.photos/600/400?random=5" alt="加载动画设计" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-6 text-white">
+                            <h3 class="text-xl font-bold mb-2">加载状态</h3>
+                            <p class="text-white/80">创意加载动画效果</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 画廊项目 6 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg reveal-element" style="transition-delay: 500ms;">
+                    <img src="https://picsum.photos/600/400?random=6" alt="滚动触发动画设计" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-6 text-white">
+                            <h3 class="text-xl font-bold mb-2">滚动动画</h3>
+                            <p class="text-white/80">随滚动展现的内容动画</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系区域 -->
+    <section id="contact" class="py-20 bg-dark text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.5rem,5vw,3rem)] font-bold mb-4 reveal-element">联系我们</h2>
+                    <p class="text-gray-300 max-w-2xl mx-auto reveal-element">有关于动画设计的问题或需求？请随时与我们联系</p>
+                </div>
+                
+                <form class="space-y-6 reveal-element">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">姓名</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none" placeholder="请输入您的姓名">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">邮箱</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none" placeholder="请输入您的邮箱">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">主题</label>
+                        <input type="text" id="subject" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none" placeholder="请输入主题">
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-300 mb-2">消息</label>
+                        <textarea id="message" rows="5" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none resize-none" placeholder="请输入您的消息内容"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-white font-medium px-6 py-3 rounded-lg transition-all transform hover:scale-[1.02] hover:shadow-lg">
+                        发送消息
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-10 bg-gray-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold">
+                        <span class="text-accent">Animate</span>Web
+                    </a>
+                    <p class="text-gray-400 mt-2">探索动画设计的无限可能</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-accent transition-colors text-xl">
+                        <i class="fa fa-facebook"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-accent transition-colors text-xl">
+                        <i class="fa fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-accent transition-colors text-xl">
+                        <i class="fa fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-accent transition-colors text-xl">
+                        <i class="fa fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2023 AnimateWeb. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/90', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-dark/90', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+        
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('opacity-0')) {
+                mobileMenu.classList.remove('opacity-0', '-translate-y-full', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                menuBtn.innerHTML = '<i class="fa fa-times"></i>';
+            } else {
+                mobileMenu.classList.add('opacity-0', '-translate-y-full', 'pointer-events-none');
+                mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+            }
+        });
+        
+        // 英雄区域动画
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('heroTitle').classList.remove('opacity-0', 'translate-y-8');
+            }, 300);
+            
+            setTimeout(() => {
+                document.getElementById('heroDesc').classList.remove('opacity-0', 'translate-y-8');
+            }, 600);
+            
+            setTimeout(() => {
+                document.getElementById('heroCTA').classList.remove('opacity-0', 'translate-y-8');
+            }, 900);
+        });
+        
+        // 滚动显示动画
+        const revealElements = document.querySelectorAll('.reveal-element');
+        
+        const reveal = () => {
+            revealElements.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('opacity-100', 'translate-y-0');
+                    element.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        };
+        
+        // 初始化元素状态
+        revealElements.forEach(element => {
+            element.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+        });
+        
+        // 监听滚动事件
+        window.addEventListener('scroll', reveal);
+        
+        // 初始检查
+        reveal();
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('opacity-0')) {
+                    mobileMenu.classList.add('opacity-0', '-translate-y-full', 'pointer-events-none');
+                    mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                    menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+                }
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+    
